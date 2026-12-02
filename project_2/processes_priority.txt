@@ -1,0 +1,20 @@
+# arrival  cpu  p=priority (lower number = higher priority)
+# A low-priority job (P2) competes with a steady stream of high-priority jobs.
+# Without aging it starves until the stream ends; with -aging it eventually runs.
+0   3  p=1
+1   6  p=9
+3   3  p=1
+6   3  p=1
+9   3  p=1
+12  3  p=1
+15  3  p=1
+18  3  p=1
+21  3  p=1
+24  3  p=1
+27  3  p=1
+30  3  p=1
+33  3  p=1
+36  3  p=1
+39  3  p=1
+42  3  p=1
+45  3  p=1
