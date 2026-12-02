@@ -48,11 +48,22 @@ int main() {
     while (fgets(line, MAX_LINE_LENGTH, file) != NULL) {
         // TODO Create your threads with the given line (remember sharing address locations is not good with threads, create a copy of the line read)
 
+        char *line_copy = malloc(strlen(line) + 1); //My note: In C chars are 1 byte so malloc will alocate 1 byte per char which should work 
+        //+1 since its a null terminated string /0 
+        //My note: So ive allocated the memory now i still need to copy the string 
+        
+        strcpy(line_copy, line); // My note: from cpp reference char* strcpy( char* restrict dest, const char* restrict src ); 
+
+        pthread_create(&threads[line_count], NULL, add_line_numbers, line_copy); //My note: from linux.die.net - kind of a creppy lookign website anyways 
+       //pthread_create(save thread id here, default, what to run , what pass as input to function)
         line_count++;
     }
     int i;
     for (i = 0; i < NUM_THREADS; i++) {
         // TODO Wait until all threads finish reading the lines
+        pthread_join(threads[i], NULL);
+        //My note so pthread_join function waits for the thread specefied 
+        //by thread to terminate. 
 
     }
 
